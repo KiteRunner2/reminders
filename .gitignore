@@ -5,3 +5,8 @@
 # React Router
 /.react-router/
 /build/
+
+# Prisma
+/generated/prisma
+prisma/*.db
+prisma/*.db-journal

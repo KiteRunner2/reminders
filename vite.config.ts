@@ -5,4 +5,13 @@ import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
   plugins: [tailwindcss(), reactRouter(), tsconfigPaths()],
+  ssr: {
+    noExternal: ["@prisma/client"],
+  },
+  optimizeDeps: {
+    exclude: ["@prisma/client"],
+  },
+  define: {
+    global: "globalThis",
+  },
 });
