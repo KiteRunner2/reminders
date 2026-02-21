@@ -17,16 +17,12 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     throw new Response("Not found", { status: 404 });
   }
 
-  // Format dueDate for datetime-local input (YYYY-MM-DDTHH:mm)
-  const dueDate = new Date(reminder.dueDate);
-  const dueDateStr = `${dueDate.getFullYear()}-${String(dueDate.getMonth() + 1).padStart(2, "0")}-${String(dueDate.getDate()).padStart(2, "0")}T${String(dueDate.getHours()).padStart(2, "0")}:${String(dueDate.getMinutes()).padStart(2, "0")}`;
-
   return {
     reminder: {
       id: reminder.id,
       title: reminder.title,
       description: reminder.description,
-      dueDate: dueDateStr,
+      dueDateUTC: reminder.dueDate.toISOString(),
     },
   };
 }
@@ -45,16 +41,16 @@ export async function action({ request, params }: Route.ActionArgs) {
 
   const title = (formData.get("title") as string)?.trim();
   const description = (formData.get("description") as string)?.trim() || null;
-  const dueDateStr = formData.get("dueDate") as string;
+  const dueDateUTC = formData.get("dueDateUTC") as string;
 
   if (!title) {
     return { error: "Title is required." };
   }
-  if (!dueDateStr) {
+  if (!dueDateUTC) {
     return { error: "Due date is required." };
   }
 
-  const dueDate = new Date(dueDateStr);
+  const dueDate = new Date(dueDateUTC);
   if (isNaN(dueDate.getTime())) {
     return { error: "Invalid due date." };
   }

@@ -16,16 +16,16 @@ export async function action({ request }: Route.ActionArgs) {
 
   const title = (formData.get("title") as string)?.trim();
   const description = (formData.get("description") as string)?.trim() || null;
-  const dueDateStr = formData.get("dueDate") as string;
+  const dueDateUTC = formData.get("dueDateUTC") as string;
 
   if (!title) {
     return { error: "Title is required." };
   }
-  if (!dueDateStr) {
+  if (!dueDateUTC) {
     return { error: "Due date is required." };
   }
 
-  const dueDate = new Date(dueDateStr);
+  const dueDate = new Date(dueDateUTC);
   if (isNaN(dueDate.getTime())) {
     return { error: "Invalid due date." };
   }
